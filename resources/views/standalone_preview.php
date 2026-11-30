@@ -74,10 +74,7 @@ if (! function_exists('config')) {
         <div class="header-inner container">
             <button class="icon-button mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation" data-icon="menu"></button>
             <a href="#home" class="brand" aria-label="LIVA home">
-                <span>LIVA</span>
-                <svg viewBox="0 0 130 16" aria-hidden="true">
-                    <path d="M3 13C35-12 80 29 127 1C83 39 39-1 3 13Z" fill="currentColor" />
-                </svg>
+                <img src="<?= asset('img/logo.webp') ?>" alt="LIVA" class="brand-logo" width="820" height="540">
             </a>
             <nav class="desktop-nav" aria-label="Main navigation">
                 <a href="#home" data-nav="home" data-i18n="home">Home</a>
