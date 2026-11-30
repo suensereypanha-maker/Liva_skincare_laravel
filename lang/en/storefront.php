@@ -120,4 +120,9 @@ return [
     'yourFavourites' => 'Saved favourites',
     'localOrderHistory' => 'Local order history',
     'savedCheckoutDetails' => 'Saved checkout details',
+    'companyVisionTitle' => 'Company vision',
+    'companyVisionText' => 'To become one of Cambodia\'s most trusted and leading consumer products companies, providing high-quality, innovative, and affordable products that improve everyday life for families and communities.',
+    'companyMissionTitle' => 'Company mission',
+    'companyMissionText1' => 'Our mission is to deliver safe, reliable, and high-quality consumer products at affordable prices.',
+    'companyMissionText2' => 'We are committed to understanding customer needs, continuously improving our products, building trusted brands, and creating long-term value for our customers, business partners, employees, and communities.',
 ];

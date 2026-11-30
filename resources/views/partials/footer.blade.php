@@ -3,7 +3,7 @@
         <a href="{{ route('home') }}" class="brand" aria-label="LIVA home">
             <img src="{{ asset('img/logo.webp') }}" alt="LIVA" class="brand-logo" width="820" height="540">
         </a>
-        <p>Personal care.<br>Personally yours.</p>
+        <p>Care Every Family</p>
         <a href="{{ route('shop') }}" class="footer-shop">
             Find your daily edit <span aria-hidden="true">↗</span>
         </a>

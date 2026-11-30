@@ -192,7 +192,12 @@
       zip: 'ZIP',
       securedByStripe: 'Payment secured by Stripe',
       processingPayment: 'Processing payment...',
-      pay: 'Pay'
+      pay: 'Pay',
+      companyVisionTitle: 'Company vision',
+      companyVisionText: 'To become one of Cambodia\'s most trusted and leading consumer products companies, providing high-quality, innovative, and affordable products that improve everyday life for families and communities.',
+      companyMissionTitle: 'Company mission',
+      companyMissionText1: 'Our mission is to deliver safe, reliable, and high-quality consumer products at affordable prices.',
+      companyMissionText2: 'We are committed to understanding customer needs, continuously improving our products, building trusted brands, and creating long-term value for our customers, business partners, employees, and communities.'
     },
     km: {
       realResults: 'លទ្ធផលពិតប្រាកដ',
@@ -343,7 +348,12 @@
       zip: 'លេខកូដតំបន់ (ZIP)',
       securedByStripe: 'ទូទាត់ប្រកបដោយសុវត្ថិភាពតាមរយៈ Stripe',
       processingPayment: 'កំពុងដំណើរការទូទាត់...',
-      pay: 'បង់ប្រាក់'
+      pay: 'បង់ប្រាក់',
+      companyVisionTitle: 'ចក្ខុវិស័យរបស់ក្រុមហ៊ុន៖',
+      companyVisionText: 'ក្លាយជាក្រុមហ៊ុនផលិត និងចែកចាយផលិតផលប្រើប្រាស់ប្រចាំថ្ងៃឈានមុខគេ និងទទួលបានការជឿទុកចិត្តខ្ពស់បំផុតមួយនៅក្នុងប្រទេសកម្ពុជា តាមរយៈការផ្តល់ជូននូវផលិតផលដែលមានគុណភាពខ្ពស់ នវានុវត្តន៍ និងតម្លៃសមរម្យ ដើម្បីលើកកម្ពស់គុណភាពជីវិតប្រចាំថ្ងៃរបស់គ្រួសារ និងសហគមន៍។',
+      companyMissionTitle: 'បេសកកម្មរបស់ក្រុមហ៊ុន៖',
+      companyMissionText1: 'បេសកកម្មរបស់យើង គឺផ្តល់ជូននូវផលិតផលប្រើប្រាស់ប្រចាំថ្ងៃដែលមានសុវត្ថិភាព គុណភាពល្អ និងតម្លៃសមរម្យ។',
+      companyMissionText2: 'យើងប្តេជ្ញាស្វែងយល់ពីតម្រូវការរបស់អតិថិជន កែលម្អផលិតផលជាបន្តបន្ទាប់ កសាងម៉ាកយីហោដែលអាចទុកចិត្តបាន និងបង្កើតតម្លៃយូរអង្វែងសម្រាប់អតិថិជន ដៃគូអាជីវកម្ម បុគ្គលិក និងសហគមន៍។'
     }
   };
 
