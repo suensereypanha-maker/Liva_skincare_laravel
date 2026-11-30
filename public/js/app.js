@@ -144,6 +144,7 @@
     }
   }
   function closeNavigation() {
+    $('.mobile-nav').removeClass('is-open');
     $('.mobile-nav,.header-search').prop('hidden', true);
     $('.mobile-menu-toggle,.header-actions .search-toggle').attr('aria-expanded', 'false');
     $('.mobile-menu-toggle').attr('aria-label', 'Open menu').html(icon('menu'));
@@ -201,7 +202,8 @@
     $(document).on('liva:change liva:cart-updated', L.updateCounts);
     $('.mobile-nav a,.header-search a').on('click', closeNavigation);
     $('.bag-toggle').on('click', () => { closeNavigation(); L.openCart(); });
-    $('.mobile-menu-toggle').on('click', function () {
+    $('.mobile-menu-toggle').on('click', function (e) {
+      e.stopPropagation();
       const isHidden = $('.mobile-nav').prop('hidden');
       closeNavigation();
       if (isHidden) {
@@ -210,9 +212,14 @@
           const headerBottom = headerEl.getBoundingClientRect().bottom;
           document.documentElement.style.setProperty('--mobile-header-bottom', headerBottom + 'px');
         }
-        $('.mobile-nav').prop('hidden', false);
+        $('.mobile-nav').prop('hidden', false).addClass('is-open');
         $(this).attr({ 'aria-expanded': 'true', 'aria-label': 'Close menu' }).html(icon('close'));
         $('body').addClass('menu-open');
+      }
+    });
+    $(document).on('click', function (e) {
+      if ($('body').hasClass('menu-open') && document.contains(e.target) && !$(e.target).closest('.mobile-nav, .mobile-menu-toggle').length) {
+        closeNavigation();
       }
     });
     function escapeHtml(str) {

@@ -21,8 +21,24 @@
 
         <div class="header-actions">
             <div class="header-lang-switch" role="group" aria-label="Language selection">
-                <button type="button" class="lang-toggle-btn {{ app()->getLocale() === 'km' ? '' : 'active' }}" data-lang="en" aria-label="English">EN</button>
-                <button type="button" class="lang-toggle-btn {{ app()->getLocale() === 'km' ? 'active' : '' }}" data-lang="km" aria-label="ភាសាខ្មែរ">ខ្មែរ</button>
+                <button type="button" class="lang-toggle-btn {{ app()->getLocale() === 'km' ? '' : 'active' }}" data-lang="en" aria-label="English">
+                    <svg class="lang-flag" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
+                        <rect width="24" height="16" rx="2" fill="#012169"/>
+                        <path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="2.6"/>
+                        <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.3"/>
+                        <path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="4.4"/>
+                        <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.4"/>
+                    </svg>
+                    <span class="lang-label">EN</span>
+                </button>
+                <button type="button" class="lang-toggle-btn {{ app()->getLocale() === 'km' ? 'active' : '' }}" data-lang="km" aria-label="ភាសាខ្មែរ">
+                    <svg class="lang-flag" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
+                        <rect width="24" height="16" rx="2" fill="#032EA1"/>
+                        <rect y="4" width="24" height="8" fill="#E00025"/>
+                        <path d="M7.5 11.2V9.8H8.4V8.4H9.4V7.2H10.3V6.1L12 5L13.7 6.1V7.2H14.6V8.4H15.6V9.8H16.5V11.2H7.5ZM10.9 11.2H13.1V8.6H10.9V11.2Z" fill="#fff"/>
+                    </svg>
+                    <span class="lang-label">ខ្មែរ</span>
+                </button>
             </div>
 
             <button class="icon-button search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="site-search" data-icon="search"></button>
