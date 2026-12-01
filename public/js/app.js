@@ -127,6 +127,13 @@
       const isTarget = this.dataset.lang === lang;
       $(this).toggleClass('active', isTarget).attr('aria-pressed', String(isTarget));
     });
+    $('[data-lang-dropdown]').each(function () {
+      const activeFlag = $(this).find('[data-lang="' + lang + '"] .lang-flag').first();
+      if (activeFlag.length) {
+        $(this).find('[data-lang-flag]').html(activeFlag.clone());
+      }
+      $(this).find('[data-lang-current-label]').text(lang === 'km' ? 'ខ្មែរ' : 'EN');
+    });
     $('[data-i18n]').each(function () {
       const key = this.dataset.i18n;
       const translation = L.t(key);
@@ -156,13 +163,35 @@
     L.state.wishlist = L.state.wishlist.filter(id => L.getProduct(id));
     syncLanguage(L.getLang ? L.getLang() : 'en');
     L.render();
+    function closeLangDropdowns() {
+      $('[data-lang-dropdown] .lang-dropdown').prop('hidden', true);
+      $('[data-lang-dropdown] .lang-current-btn').attr('aria-expanded', 'false');
+    }
+    $(document).on('click', '.lang-current-btn', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dropdown = $(this).siblings('.lang-dropdown');
+      const isHidden = dropdown.prop('hidden');
+      closeLangDropdowns();
+      if (isHidden) {
+        dropdown.prop('hidden', false);
+        $(this).attr('aria-expanded', 'true');
+      }
+    });
     $(document).on('click', '[data-lang]', function (e) {
       e.preventDefault();
+      e.stopPropagation();
       const newLang = this.dataset.lang;
       if (newLang && (newLang === 'en' || newLang === 'km')) {
         L.setLang(newLang);
         syncLanguage(newLang);
         L.render(true);
+      }
+      closeLangDropdowns();
+    });
+    $(document).on('click', function (e) {
+      if (!$(e.target).closest('[data-lang-dropdown]').length) {
+        closeLangDropdowns();
       }
     });
     $(document).on('liva:lang-changed', function (e) {
