@@ -43,7 +43,7 @@ class HomeController extends Controller
         $bodyProducts = Product::whereCategory('body')->take(6);
         $setsProducts = Product::whereCategory('sets')->take(6);
 
-        return view('pages.home', [
+        return view('frontend::pages.home', [
             'categories' => $categories,
             'categoryCards' => $categoryCards,
             'hairProducts' => $hairProducts,

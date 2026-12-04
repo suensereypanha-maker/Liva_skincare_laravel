@@ -35,18 +35,18 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <div class="site-header-sticky-wrapper" style="position: sticky; top: 0; z-index: 100; width: 100%;">
-        @include('partials.announcement')
-        @include('partials.header')
+        @include('frontend::partials.announcement')
+        @include('frontend::partials.header')
     </div>
 
     <main id="main-content" tabindex="-1">
         @yield('content')
     </main>
 
-    @include('partials.footer')
-    @include('partials.floating-social')
-    @include('partials.cart-drawer')
-    @include('partials.toast')
+    @include('frontend::partials.footer')
+    @include('frontend::partials.floating-social')
+    @include('frontend::partials.cart-drawer')
+    @include('frontend::partials.toast')
 
     <noscript>
         <p class="empty-state">Please enable JavaScript to explore the LIVA shopping experience.</p>

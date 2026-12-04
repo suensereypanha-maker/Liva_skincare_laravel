@@ -16,7 +16,7 @@ class RoutineController extends Controller
         $hairItems = Product::whereCategory('hair')->filter(fn (array $p) => in_array($p['id'], $shelfIds));
         $bodyItems = Product::whereCategory('body')->filter(fn (array $p) => in_array($p['id'], $shelfIds));
 
-        return view('pages.routine', [
+        return view('frontend::pages.routine', [
             'hairItems' => $hairItems,
             'bodyItems' => $bodyItems,
             'shelfIds' => $shelfIds,

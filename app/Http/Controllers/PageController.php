@@ -12,7 +12,7 @@ class PageController extends Controller
      */
     public function about(): View
     {
-        return view('pages.about');
+        return view('frontend::pages.about');
     }
 
     /**
@@ -43,7 +43,7 @@ class PageController extends Controller
             ],
         ];
 
-        return view('pages.contact', [
+        return view('frontend::pages.contact', [
             'faqs' => $faqs,
         ]);
     }
@@ -53,7 +53,7 @@ class PageController extends Controller
      */
     public function shipping(): View
     {
-        return view('pages.shipping');
+        return view('frontend::pages.shipping');
     }
 
     /**
@@ -61,7 +61,7 @@ class PageController extends Controller
      */
     public function privacy(): View
     {
-        return view('pages.privacy');
+        return view('frontend::pages.privacy');
     }
 
     /**
@@ -69,7 +69,7 @@ class PageController extends Controller
      */
     public function terms(): View
     {
-        return view('pages.terms');
+        return view('frontend::pages.terms');
     }
 
     /**
@@ -77,7 +77,7 @@ class PageController extends Controller
      */
     public function wishlist(): View
     {
-        return view('pages.wishlist');
+        return view('frontend::pages.wishlist');
     }
 
     /**
@@ -85,7 +85,7 @@ class PageController extends Controller
      */
     public function compare(): View
     {
-        return view('pages.compare');
+        return view('frontend::pages.compare');
     }
 
     /**
@@ -93,7 +93,7 @@ class PageController extends Controller
      */
     public function account(): View
     {
-        return view('pages.account');
+        return view('frontend::pages.account');
     }
 
     /**
@@ -101,7 +101,7 @@ class PageController extends Controller
      */
     public function tracking(Request $request): View
     {
-        return view('pages.tracking', [
+        return view('frontend::pages.tracking', [
             'orderNumber' => $request->query('order'),
         ]);
     }
@@ -111,6 +111,6 @@ class PageController extends Controller
      */
     public function checkout(): View
     {
-        return view('pages.checkout');
+        return view('frontend::pages.checkout');
     }
 }

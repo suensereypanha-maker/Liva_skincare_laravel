@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('frontend::layouts.app')
 
 @php
     $product = $product ?? \App\Models\Product::all()->first();
@@ -273,7 +273,7 @@
             </div>
 
             <!-- Product Video Reels (Video only, no text) -->
-            @include('partials.video-reels')
+            @include('frontend::partials.video-reels')
 
             <!-- Related Products Section -->
             @if (count($related))

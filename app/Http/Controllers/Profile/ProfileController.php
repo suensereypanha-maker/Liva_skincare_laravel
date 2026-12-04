@@ -40,7 +40,7 @@ class ProfileController extends Controller
      */
     protected function renderProfileView(string $activeTab): View
     {
-        return view('pages.profile.index', [
+        return view('frontend::pages.profile.index', [
             'activeTab' => $activeTab,
             'cities' => $this->supportedCities(),
             'skinTypes' => Product::SKIN_TYPES,

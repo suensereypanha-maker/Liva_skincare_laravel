@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('frontend::layouts.app')
 
 @section('title', 'LIVA — The Daily Edit')
 
@@ -97,6 +97,6 @@
     </section>
 
     <!-- Product Video Reels -->
-    @include('partials.video-reels')
+    @include('frontend::partials.video-reels')
 </div>
 @endsection

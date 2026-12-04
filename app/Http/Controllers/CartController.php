@@ -22,7 +22,7 @@ class CartController extends Controller
      */
     public function checkout(): View
     {
-        return view('pages.checkout');
+        return view('frontend::pages.checkout');
     }
 
     /**

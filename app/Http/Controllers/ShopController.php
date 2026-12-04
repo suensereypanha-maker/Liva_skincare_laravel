@@ -82,7 +82,7 @@ class ShopController extends Controller
         $totalCount = $products->count();
         $totalAll = $all->count();
 
-        return view('pages.shop', [
+        return view('frontend::pages.shop', [
             'category' => $selectedCategory,
             'categoryCounts' => $categoryCounts,
             'categories' => Product::CATEGORIES,

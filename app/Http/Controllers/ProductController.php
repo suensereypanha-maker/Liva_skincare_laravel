@@ -25,7 +25,7 @@ class ProductController extends Controller
             array_filter([$product['image'] ?? null, $product['hoverImage'] ?? null, 'assets/daily-edit-detail.webp'])
         );
 
-        return view('pages.product', [
+        return view('frontend::pages.product', [
             'product' => $product,
             'slug' => $slug,
             'categoryName' => $categoryName,

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('frontend::layouts.app')
 
 @section('title', 'My Profile — LIVA')
 
@@ -33,7 +33,7 @@
             </div>
 
             <div class="commerce-profile-layout liva-profile-layout">
-                @include('pages.profile.partials.sidebar', ['activeTab' => $activeTab])
+                @include('frontend::pages.profile.partials.sidebar', ['activeTab' => $activeTab])
 
                 <div class="commerce-profile-content liva-profile-content">
                     <div class="commerce-demo-notice liva-profile-preview-banner">
@@ -41,14 +41,14 @@
                         <span>Design preview mode — your profile is saved on this browser until database authentication is connected.</span>
                     </div>
 
-                    @include('pages.profile.partials.overview', ['activeTab' => $activeTab])
-                    @include('pages.profile.partials.details-form', [
+                    @include('frontend::pages.profile.partials.overview', ['activeTab' => $activeTab])
+                    @include('frontend::pages.profile.partials.details-form', [
                         'activeTab' => $activeTab,
                         'cities' => $cities,
                         'skinTypes' => $skinTypes,
                         'hairConcerns' => $hairConcerns,
                     ])
-                    @include('pages.profile.partials.orders', ['activeTab' => $activeTab])
+                    @include('frontend::pages.profile.partials.orders', ['activeTab' => $activeTab])
                 </div>
             </div>
         </div>

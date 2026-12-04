@@ -101,6 +101,6 @@
         </div>
     </div>
 
-    @include('partials.mobile-nav')
-    @include('partials.search-modal')
+    @include('frontend::partials.mobile-nav')
+    @include('frontend::partials.search-modal')
 </header>

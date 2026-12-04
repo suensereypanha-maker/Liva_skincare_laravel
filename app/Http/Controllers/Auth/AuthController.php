@@ -18,7 +18,7 @@ class AuthController extends Controller
     {
         $mode = $request->query('mode') === 'register' ? 'register' : 'signin';
 
-        return view('pages.auth.login', [
+        return view('frontend::pages.auth.login', [
             'mode' => $mode,
         ]);
     }
@@ -28,7 +28,7 @@ class AuthController extends Controller
      */
     public function showRegister(): View
     {
-        return view('pages.auth.login', [
+        return view('frontend::pages.auth.login', [
             'mode' => 'register',
         ]);
     }
