@@ -68,7 +68,7 @@
 
     <div class="sidebar-footer">
 
-        <a href="{{ route('admin.login') }}" class="menu-link logout-link">
+        <a href="{{ route('admin.login') }}" id="logoutBtn" class="menu-link logout-link">
             <i class="bi bi-box-arrow-right"></i>
             <span>Logout</span>
         </a>
