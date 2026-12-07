@@ -15,7 +15,7 @@
             </a>
         </div>
 
-        <form action="" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.admins.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="row">
@@ -30,8 +30,8 @@
                         <div class="card-body">
                             <div class="row g-3">
 
-                                <div class="col-md-6">
-                                    <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <div class="col-md-6 d-none">
+                                    <label class="form-label">Full Name</label>
                                     <input type="text" name="name"
                                         class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}"
                                         placeholder="Enter full name">
@@ -68,8 +68,12 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label">Password <span class="text-danger">*</span></label>
-                                    <input type="password" name="password" class="form-control"
+                                    <input type="password" name="password"
+                                        class="form-control @error('password') is-invalid @enderror"
                                         placeholder="Enter password">
+                                    @error('password')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="col-md-6">
@@ -80,24 +84,30 @@
 
                                 <div class="col-md-6">
                                     <label class="form-label">Gender</label>
-                                    <select name="gender" class="form-select">
+                                    <select name="gender" class="form-select @error('gender') is-invalid @enderror">
                                         <option value="">Select Gender</option>
-                                        <option value="male" @selected(old('gender') === 'male')>Male</option>
-                                        <option value="female" @selected(old('gender') === 'female')>Female</option>
-                                        <option value="other" @selected(old('gender') === 'other')>Other</option>
+                                        <option value="Male" @selected(old('gender') === 'Male')>Male</option>
+                                        <option value="Female" @selected(old('gender') === 'Female')>Female</option>
+                                        <option value="Other" @selected(old('gender') === 'Other')>Other</option>
                                     </select>
+                                    @error('gender')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="col-md-6">
                                     <label class="form-label">Role <span class="text-danger">*</span></label>
-                                    <select name="role" class="form-select">
+                                    <select name="role" class="form-select @error('role') is-invalid @enderror">
                                         <option value="">Select Role</option>
-                                        {{-- @foreach ($roles as $role)
+                                        @foreach ($roles as $role)
                                             <option value="{{ $role->name }}" @selected(old('role') === $role->name)>
                                                 {{ $role->name }}
                                             </option>
-                                        @endforeach --}}
+                                        @endforeach
                                     </select>
+                                    @error('role')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="col-12">

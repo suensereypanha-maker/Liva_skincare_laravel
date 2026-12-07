@@ -32,7 +32,7 @@ class MenuSeeder extends Seeder
                 'km' => 'ផលិតផល',
                 'children' => [
                     ['name' => 'All Products', 'slug' => 'all-products', 'route_name' => null, 'sort_order' => 1, 'km' => 'ផលិតផលទាំងអស់'],
-                    ['name' => 'Categories', 'slug' => 'categories', 'route_name' => null, 'sort_order' => 2, 'km' => 'ប្រភេទផលិតផល'],
+                    ['name' => 'Categories', 'slug' => 'categories', 'route_name' => 'admin.categories.index', 'sort_order' => 2, 'km' => 'ប្រភេទផលិតផល'],
                     ['name' => 'Sub Categories', 'slug' => 'sub-categories', 'route_name' => null, 'sort_order' => 3, 'km' => 'ប្រភេទរង'],
                     ['name' => 'Brand', 'slug' => 'brand', 'route_name' => null, 'sort_order' => 4, 'km' => 'ម៉ាកផលិតផល'],
                     ['name' => 'Type skin', 'slug' => 'type-skin', 'route_name' => null, 'sort_order' => 5, 'km' => 'ប្រភេទស្បែក'],
@@ -74,7 +74,6 @@ class MenuSeeder extends Seeder
                 'km' => 'អ្នកប្រើប្រាស់',
                 'children' => [
                     ['name' => 'All Users', 'slug' => 'all-users', 'route_name' => 'admin.admins.index', 'sort_order' => 1, 'km' => 'អ្នកប្រើប្រាស់ទាំងអស់'],
-                    ['name' => 'Add User', 'slug' => 'add-user', 'route_name' => null, 'sort_order' => 2, 'km' => 'បន្ថែមអ្នកប្រើប្រាស់'],
                     ['name' => 'User Roles', 'slug' => 'user-roles', 'route_name' => 'admin.roles.index', 'sort_order' => 3, 'km' => 'តួនាទីអ្នកប្រើប្រាស់'],
                 ],
             ],

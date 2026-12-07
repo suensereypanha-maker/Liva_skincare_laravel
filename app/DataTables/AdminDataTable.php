@@ -20,13 +20,22 @@ class AdminDataTable extends DataTable
     {
         return (new EloquentDataTable($query))
             ->addIndexColumn()
+            ->editColumn('avatar', function (Admin $admin): string {
+                if ($admin->avatar) {
+                    $url = e(asset('storage/'.$admin->avatar));
+
+                    return '<img src="'.$url.'" alt="'.e($admin->name).'" class="rounded-circle object-fit-cover" width="36" height="36">';
+                }
+
+                return '<span class="text-muted">-</span>';
+            })
             ->editColumn('phone', fn (Admin $admin): string => $admin->phone ?? '-')
             ->editColumn('gender', fn (Admin $admin): string => $admin->gender ?? '-')
             ->editColumn('status', fn (Admin $admin): string => $admin->status ? 'Active' : 'Inactive')
             ->editColumn('last_login_at', fn (Admin $admin): string => $admin->last_login_at?->format('Y-m-d H:i') ?? '-')
             ->editColumn('created_at', fn (Admin $admin): string => $admin->created_at?->format('Y-m-d H:i') ?? '-')
             ->addColumn('action', 'backend.admins.partials.action')
-            ->rawColumns(['action'])
+            ->rawColumns(['avatar', 'action'])
             ->setRowId('id');
     }
 
@@ -39,6 +48,7 @@ class AdminDataTable extends DataTable
     {
         return $model->newQuery()->select([
             'id',
+            'avatar',
             'name',
             'username',
             'email',
@@ -77,7 +87,11 @@ class AdminDataTable extends DataTable
                 ->orderable(false)
                 ->width(40),
             Column::make('id'),
-            Column::make('name'),
+            Column::make('avatar')
+                ->orderable(false)
+                ->searchable(false),
+            Column::make('name')
+                ->visible(false),
             Column::make('username'),
             Column::make('email'),
             Column::make('phone'),
